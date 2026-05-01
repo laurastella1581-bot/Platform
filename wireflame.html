@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>쿼카 친구들의 모험 - 다중지능 놀이 플랫폼</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #FDFBF7;
+        }
+        .quokka-gradient {
+            background: linear-gradient(135deg, #FF9D6C 0%, #FF6B6B 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .level-line {
+            position: relative;
+        }
+        .level-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #E5E7EB;
+            z-index: 0;
+        }
+        .active-tab {
+            background-color: #FF9D6C;
+            color: white;
+            border-color: #FF9D6C;
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- ① Header / 온보딩 -->
+    <header class="p-6 max-w-2xl mx-auto">
+        <div class="flex justify-end mb-4">
+            <button class="text-xs font-medium bg-white border border-orange-200 px-4 py-2 rounded-full text-orange-600 shadow-sm">
+                회원가입 / 로그인
+            </button>
+        </div>
+        
+        <div class="flex items-center gap-6 bg-white p-6 rounded-3xl card-shadow border border-orange-50">
+            <div class="w-24 h-24 bg-orange-100 rounded-2xl flex items-center justify-center overflow-hidden border-2 border-orange-200 shrink-0">
+                <span class="text-5xl">🐹</span> <!-- Quokka Emoji Placeholder -->
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-gray-800 leading-tight">
+                    호기심 가득한<br>
+                    <span class="text-orange-500">쿼카 친구들</span>의 모험
+                </h1>
+                <p class="text-sm text-gray-400 mt-1">함께 놀며 성장하는 우리 아이</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ② 다중지능 카테고리 탭 -->
+    <section class="px-6 mb-8 max-w-2xl mx-auto">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-gray-800">놀이 카테고리</h2>
+            <span class="text-xs text-orange-400 font-medium">9개 영역</span>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+            <button class="bg-white border border-gray-100 p-3 rounded-2xl text-xs font-medium card-shadow hover:active-tab transition-all">논리수학</button>
+            <button class="bg-white border border-gray-100 p-3 rounded-2xl text-xs font-medium card-shadow hover:active-tab transition-all">공간시각</button>
+            <button class="bg-white border border-gray-100 p-3 rounded-2xl text-xs font-medium card-shadow hover:active-tab transition-all">신체운동</button>
+            <button class="bg-white border border-gray-100 p-3 rounded-2xl text-xs font-medium card-shadow hover:active-tab transition-all">언어지능</button>
+            <button class="bg-white border border-gray-100 p-3 rounded-2xl text-xs font-medium card-shadow hover:active-tab transition-all">음악미술</button>
+            <button class="bg-white border border-gray-100 p-3 rounded-2xl text-xs font-medium card-shadow hover:active-tab transition-all">대인관계</button>
+            <button class="bg-white border border-gray-100 p-3 rounded-2xl text-xs font-medium card-shadow hover:active-tab transition-all">자기이해</button>
+            <button class="bg-white border border-gray-100 p-3 rounded-2xl text-xs font-medium card-shadow hover:active-tab transition-all">자연친화</button>
+            <button class="quokka-gradient text-white p-3 rounded-2xl text-xs font-bold shadow-lg">✦ New Play</button>
+        </div>
+    </section>
+
+    <!-- ③ 콘텐츠 카드 리스트 -->
+    <section class="px-6 mb-8 max-w-2xl mx-auto">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-gray-800">추천 프로그램</h2>
+            <button class="text-xs text-gray-400">전체보기</button>
+        </div>
+
+        <div class="space-y-4">
+            <!-- 수학놀이 -->
+            <div class="bg-white p-4 rounded-2xl border border-gray-50 card-shadow flex gap-4">
+                <div class="w-20 h-20 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">🧮</div>
+                <div class="flex-1">
+                    <span class="text-[10px] font-bold text-blue-500 bg-blue-50 px-2 py-0.5 rounded-full">논리수학지능</span>
+                    <h3 class="text-sm font-bold text-gray-800 mt-1">쿼카의 수학놀이창고</h3>
+                    <p class="text-xs text-gray-500 mt-1">신나게 놀다보면 수학이 놀이처럼 재미있어져요!</p>
+                </div>
+            </div>
+
+            <!-- 숲속 탐험대 -->
+            <div class="bg-white p-4 rounded-2xl border border-gray-50 card-shadow flex gap-4">
+                <div class="w-20 h-20 bg-green-50 rounded-xl flex items-center justify-center shrink-0">🌲</div>
+                <div class="flex-1">
+                    <span class="text-[10px] font-bold text-green-500 bg-green-50 px-2 py-0.5 rounded-full">자연친화 · 공간 · 신체</span>
+                    <h3 class="text-sm font-bold text-gray-800 mt-1">쿼카의 숲속 탐험대</h3>
+                    <p class="text-xs text-gray-500 mt-1">숲속의 신비를 풀고 수많은 경험과 지혜를 배워요!</p>
+                </div>
+            </div>
+
+            <!-- 영어 동화극장 & ④ 영어 레벨 트리 -->
+            <div class="bg-orange-50 p-5 rounded-3xl border border-orange-100 card-shadow">
+                <div class="flex gap-4 mb-4">
+                    <div class="w-20 h-20 bg-white rounded-xl flex items-center justify-center shrink-0 shadow-sm text-2xl">🎭</div>
+                    <div class="flex-1">
+                        <span class="text-[10px] font-bold text-orange-500 bg-white px-2 py-0.5 rounded-full shadow-sm">언어지능 (English)</span>
+                        <h3 class="text-sm font-bold text-gray-800 mt-1">쿼카의 숲속 영어 동화극장</h3>
+                        <p class="text-xs text-gray-500 mt-1 italic">탭! 하는 순간 펼쳐지는 신비한 영어 이야기</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-4 mt-2">
+                    <h4 class="text-xs font-bold text-gray-700 mb-4 flex items-center gap-1">
+                        <span>🌳</span> 영어 레벨 트리
+                    </h4>
+                    
+                    <div class="space-y-6">
+                        <!-- Sprout -->
+                        <div class="flex gap-3">
+                            <div class="w-20 shrink-0 text-center">
+                                <div class="bg-emerald-100 text-emerald-700 text-[10px] font-bold py-1 px-2 rounded-lg">🌱 Sprout</div>
+                                <div class="text-[9px] text-gray-400 mt-1">새싹 단계</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-[10px] text-gray-600 mb-2 font-medium">씨앗 줍기 — 단어에서 세상의 이름 발견</div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="bg-gray-50 p-2 rounded-lg text-[9px] text-center border border-gray-100">Story Book</div>
+                                    <div class="bg-gray-50 p-2 rounded-lg text-[9px] text-center border border-gray-100">Play House</div>
+                                    <div class="bg-gray-50 p-2 rounded-lg text-[9px] text-center border border-gray-100">말하기 게임</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sapling -->
+                        <div class="flex gap-3 opacity-60">
+                            <div class="w-20 shrink-0 text-center">
+                                <div class="bg-amber-100 text-amber-700 text-[10px] font-bold py-1 px-2 rounded-lg">🌿 Sapling</div>
+                                <div class="text-[9px] text-gray-400 mt-1">어린 나무</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-[10px] text-gray-600 mb-2 font-medium">잎새 엮기 — 문장의 줄기를 세우기</div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="bg-gray-100 p-2 rounded-lg text-[9px] text-center border border-gray-200">🔒 애니</div>
+                                    <div class="bg-gray-100 p-2 rounded-lg text-[9px] text-center border border-gray-200">🔒 문장</div>
+                                    <div class="bg-gray-100 p-2 rounded-lg text-[9px] text-center border border-gray-200">🔒 게임</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⑤ Growth Report -->
+    <section class="px-6 mb-8 max-w-2xl mx-auto">
+        <div class="bg-white p-6 rounded-3xl border border-gray-100 card-shadow">
+            <h2 class="text-lg font-bold text-gray-800 mb-4">꼬마쿼카 성장 리포트 📊</h2>
+            
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- 입력부 -->
+                <div class="flex-1 space-y-4">
+                    <div>
+                        <label class="text-[11px] font-bold text-gray-400 uppercase mb-2 block">1. 어떤 놀이를 했나요?</label>
+                        <select class="w-full bg-gray-50 border-none rounded-xl p-3 text-xs focus:ring-2 focus:ring-orange-200">
+                            <option>지능영역 선택</option>
+                            <option>논리수학지능</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold text-gray-400 uppercase mb-2 block">2. 아이의 반응 체크</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 bg-gray-50 p-3 rounded-xl cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 rounded text-orange-500 focus:ring-orange-200">
+                                <span class="text-xs text-gray-600">규칙을 스스로 이해하고 참여했나요?</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-gray-50 p-3 rounded-xl cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 rounded text-orange-500 focus:ring-orange-200">
+                                <span class="text-xs text-gray-600">선생님과 적극적으로 소통했나요?</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="w-full quokka-gradient text-white py-4 rounded-2xl font-bold text-sm shadow-lg active:scale-95 transition-transform">
+                        내일은 어떤 모험을 떠날까요?
+                    </button>
+                </div>
+
+                <!-- AI 피드백부 -->
+                <div class="w-full md:w-1/3 space-y-3">
+                    <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-lg">🤖</span>
+                            <span class="text-xs font-bold text-blue-600">JAM AI 선생님 코칭</span>
+                        </div>
+                        <p class="text-[10px] text-blue-700 leading-relaxed">
+                            "오늘은 논리수학 지능이 특히 반짝였어요! 수의 개념을 놀이로 즐겁게 받아들이는 모습이 인상적입니다."
+                        </p>
+                    </div>
+                    <div class="bg-orange-500 p-4 rounded-2xl text-white text-center shadow-md">
+                        <span class="text-lg block mb-1">📖</span>
+                        <span class="text-[11px] font-bold">AI 전자책 일지 완성</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⑥ 쿼카의 모험 포트폴리오 -->
+    <section class="px-6 mb-8 max-w-2xl mx-auto">
+        <h2 class="text-lg font-bold text-gray-800 mb-4">쿼카의 모험 포트폴리오 🎨</h2>
+        <div class="grid grid-cols-4 gap-3">
+            <div class="aspect-square bg-gray-100 rounded-2xl flex flex-col items-center justify-center border border-gray-200">
+                <span class="text-xl">📸</span>
+                <span class="text-[9px] text-gray-500 mt-1 font-medium">활동사진</span>
+            </div>
+            <div class="aspect-square bg-blue-50 rounded-2xl flex flex-col items-center justify-center border border-blue-100">
+                <span class="text-xl">💬</span>
+                <span class="text-[9px] text-blue-500 mt-1 font-medium text-center px-1">AI 코멘트</span>
+            </div>
+            <div class="aspect-square quokka-gradient rounded-2xl flex flex-col items-center justify-center shadow-md">
+                <span class="text-xl">📚</span>
+                <span class="text-[9px] text-white mt-1 font-bold text-center px-1 leading-tight">AI 전자책<br>생성</span>
+            </div>
+            <div class="aspect-square bg-amber-50 rounded-2xl flex flex-col items-center justify-center border border-amber-100">
+                <span class="text-xl">🖋️</span>
+                <span class="text-[9px] text-amber-600 mt-1 font-medium">성장일지</span>
+            </div>
+        </div>
+        <div class="mt-4 bg-white p-4 rounded-2xl border border-gray-100 card-shadow text-center">
+            <p class="text-xs text-gray-400 font-medium tracking-wide">누적된 성장 타임라인 보기 →</p>
+        </div>
+    </section>
+
+    <!-- ⑦ Footer -->
+    <footer class="px-6 pt-10 pb-20 border-t border-gray-100 bg-white/50">
+        <div class="max-w-2xl mx-auto space-y-6">
+            <!-- 지도/장소 정보 -->
+            <div class="bg-gray-800 p-5 rounded-3xl text-white flex items-center justify-between">
+                <div>
+                    <h5 class="text-sm font-bold mb-1">근처 놀이 장소 찾기 🗺️</h5>
+                    <p class="text-[10px] text-gray-400">교구 구매처, 도서관, 박물관 지도 연동</p>
+                </div>
+                <button class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-xl text-[10px] font-bold transition-colors">
+                    지도보기
+                </button>
+            </div>
+
+            <!-- 하단 정보 -->
+            <div class="text-center">
+                <div class="flex justify-center gap-4 text-xs text-gray-400 mb-4">
+                    <span>이용약관</span>
+                    <span>개인정보처리방침</span>
+                    <span>고객센터</span>
+                </div>
+                <p class="text-[10px] text-gray-300">
+                    © 2025 Curious Quokka Adventure. All rights reserved.<br>
+                    행복한 아이들의 성장을 지원하는 쿼카 친구들입니다.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 하단 퀵 플로팅 버튼 (모바일향) -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-48px)] max-w-lg bg-white h-16 rounded-full shadow-2xl border border-orange-50 px-8 flex items-center justify-between z-50">
+        <button class="flex flex-col items-center gap-1 opacity-100 text-orange-500">
+            <span class="text-xl">🏠</span>
+            <span class="text-[9px] font-bold">홈</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 opacity-40">
+            <span class="text-xl">🔭</span>
+            <span class="text-[9px] font-bold">탐험</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 opacity-40">
+            <span class="text-xl">📊</span>
+            <span class="text-[9px] font-bold">성장</span>
+        </button>
+        <button class="flex flex-col items-center gap-1 opacity-40">
+            <span class="text-xl">⚙️</span>
+            <span class="text-[9px] font-bold">설정</span>
+        </button>
+    </div>
+
+</body>
+</html>
